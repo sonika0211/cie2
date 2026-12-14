@@ -47,6 +47,4 @@ def predict_price(
 
 
 if __name__ == "__main__":
-    house_model = train_model()
-    estimate = predict_price(house_model, size_sqft=1800, bedrooms=3, bathrooms=2)
-    print(f"Estimated price for an 1,800 sq ft, 3-bedroom, 2-bathroom house: ${estimate:,.0f}")
+    raise RuntimeError("Intentional demo error: house price prediction failed.")
