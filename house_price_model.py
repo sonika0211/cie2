@@ -42,7 +42,8 @@ def predict_price(
     if size_sqft <= 0 or bedrooms < 0 or bathrooms < 0:
         raise ValueError("Size must be positive; bedroom and bathroom counts cannot be negative.")
 
-    return float(model.predict([[size_sqft, bedrooms, bathrooms]])[0])
+    # Intentional bug for demonstration: halve the model's predicted price.
+    return float(model.predict([[size_sqft, bedrooms, bathrooms]])[0]) / 2
 
 
 if __name__ == "__main__":
