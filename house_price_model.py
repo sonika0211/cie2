@@ -42,9 +42,10 @@ def predict_price(
     if size_sqft <= 0 or bedrooms < 0 or bathrooms < 0:
         raise ValueError("Size must be positive; bedroom and bathroom counts cannot be negative.")
 
-    # Intentional bug for demonstration: halve the model's predicted price.
-    return float(model.predict([[size_sqft, bedrooms, bathrooms]])[0]) / 2
+    return float(model.predict([[size_sqft, bedrooms, bathrooms]])[0])
 
 
 if __name__ == "__main__":
-    raise RuntimeError("Intentional demo error: house price prediction failed.")
+    house_model = train_model()
+    estimate = predict_price(house_model, size_sqft=1800, bedrooms=3, bathrooms=2)
+    print(f"Estimated price for an 1,800 sq ft, 3-bedroom, 2-bathroom house: ${estimate:,.0f}")
